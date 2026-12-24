@@ -1,4 +1,7 @@
-import './styles.css';
+import './flower.css';
+
+
+
 
 const span = document.querySelectorAll("span");
 
