@@ -1,12 +1,68 @@
-.lock{
-    width: 200px;
-    height: 200px;
+:root {
+    --border: #e09f3e;
+    --cardBG: #9e2a2b;
+    --text: #FFF3B0;
+    --mainBg: #335C67;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    box-sizing: border-box;
+    margin: 0;
+    background-color: var(--mainBg);
+    color: var(--textColor);
+}
+
+.card {
+    width: 350px;
+    height: 410px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--cardBG);
+    border-radius: 10px;
+    border: 3px solid var(--border);
+}
+
+.para {
+    font-family: "Roboto", sans-serif;
+    margin-bottom: 20px;
+}
+
+.shackle {
+    width: 100px;
+    height: 100px;
+    border: 10px solid silver;
+    border-radius: 100% 100% 0px 0px;
+    border-bottom: none;
+    margin: -5px;
+}
+
+.lock {
+    width: 170px;
+    height: 135px;
     display: flex;
     background-color: black;
     color: white;
-    justify-content: space-around;
+    justify-content: space-evenly;
+    align-items: end;
+    padding-bottom: 5px;
+    border-radius: 10px;
 }
 
-.wheel{
-    color:white;
+.wheel {
+    color: black;
+    background-color: gainsboro;
+    padding: 6px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    height: 55px;
+}
+
+.numWheel {
+    font-family: "IBM Plex Mono", monospace;
 }

@@ -5,7 +5,20 @@ padlock();
 function padlock() {
   const lock = document.createElement("div");
   lock.classList.add("lock");
-  document.body.appendChild(lock);
+  const lockingPart = document.createElement("div");
+  lockingPart.classList.add("shackle");
+
+  const card = document.createElement("div");
+
+  const p = document.createElement("p");
+  p.textContent = "Откроешь замок?";
+  p.classList.add("para")
+  card.appendChild(p)
+  card.appendChild(lockingPart);
+  card.appendChild(lock);
+  card.classList.add("card");
+
+  document.body.appendChild(card);
 
   for (let i = 0; i < 4; i++) {
     const wheel = document.createElement("div");
@@ -55,7 +68,7 @@ function padlock() {
 function checkPassword() {
   const password = document.querySelectorAll(".center_wheel");
   let code = "";
-  const secret = "5555";
+  const secret = "4278";
   password.forEach((item) => (code += item.textContent));
   console.log(code);
   if (secret === code) {
