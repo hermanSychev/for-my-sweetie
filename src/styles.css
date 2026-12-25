@@ -1,12 +1,11 @@
 :root {
-    --border: #e09f3e;
-    --cardBG: #9e2a2b;
-    --text: #FFF3B0;
-    --mainBg: #335C67;
+    --border: #dda256;
+    --cardBG: #f3e6d5;
+    --textColor: #d45060;
+    --mainBg: #800020;
 }
 
 body {
-    display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
@@ -14,22 +13,30 @@ body {
     margin: 0;
     background-color: var(--mainBg);
     color: var(--textColor);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
 }
 
 .card {
-    width: 350px;
-    height: 410px;
+    width: 450px;
+    height: 510px;
     display: flex;
     flex-direction: column;
     align-items: center;
     background-color: var(--cardBG);
     border-radius: 10px;
-    border: 3px solid var(--border);
+    border: 5px solid var(--border);
+    grid-column: 3;
+    grid-row: 2;
 }
 
 .para {
     font-family: "Roboto", sans-serif;
+    font-size: 20px;
+    font-weight: bold;
     margin-bottom: 20px;
+    color: var(--textColor);
 }
 
 .shackle {
@@ -65,4 +72,40 @@ body {
 
 .numWheel {
     font-family: "IBM Plex Mono", monospace;
+}
+
+.present {
+    max-width: 220px;
+    grid-column: 5;
+    grid-row: 2;
+    animation: shake 0.4s infinite;
+}
+
+.heartContainer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.love {
+    position: absolute;
+    color: white;
+}
+
+@keyframes shake {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(3deg);
+    }
+    50% {
+        transform: rotate(0deg);
+    }
+    75% {
+        transform: rotate(-3deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
 }

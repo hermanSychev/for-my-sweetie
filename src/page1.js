@@ -1,4 +1,5 @@
 import "./styles.css";
+import photo from "./img/noFilter.png"
 
 padlock();
 
@@ -11,7 +12,7 @@ function padlock() {
   const card = document.createElement("div");
 
   const p = document.createElement("p");
-  p.textContent = "Откроешь замок?";
+  p.textContent = "Откроешь меня?";
   p.classList.add("para")
   card.appendChild(p)
   card.appendChild(lockingPart);
@@ -20,7 +21,7 @@ function padlock() {
 
   document.body.appendChild(card);
 
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const wheel = document.createElement("div");
     wheel.classList.add("wheel");
 
@@ -68,10 +69,43 @@ function padlock() {
 function checkPassword() {
   const password = document.querySelectorAll(".center_wheel");
   let code = "";
-  const secret = "4278";
+  const secret = "58293";
   password.forEach((item) => (code += item.textContent));
   console.log(code);
   if (secret === code) {
-    console.log("you are right");
+    window.location.href = "letter.html";
   }
 }
+
+const img = document.createElement("img");
+img.src = photo;
+img.classList.add("present");
+document.body.appendChild(img);
+
+const heartContainer = document.querySelector("#heartContainer");
+document.body.appendChild(heartContainer);
+
+
+function showLove() {
+  const imgLocation = img.getBoundingClientRect();
+  const imgTop = imgLocation.top;
+  const imgLeft = imgLocation.left;
+
+for (let i = 0; i < 150; i++){
+  const heart = document.createElement("span");
+  heart.classList.add("love");
+  heart.textContent = "Люблю тебя";
+  heartContainer.appendChild(heart);
+
+  const t = (i / 150) * 2 * Math.PI;
+  const x = 16 * Math.sin(t) ** 3;
+  const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+  heart.style.top = `calc(${imgTop}px + ${-y * 10}px)`;
+  heart.style.left = `calc(${imgLeft}px + ${x * 10}px)`;
+ }
+}
+
+img.addEventListener("click", () => {
+  showLove();
+  img.src = undefined;
+}, { once: true });
