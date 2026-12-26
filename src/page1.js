@@ -1,5 +1,5 @@
 import "./styles.css";
-import photo from "./img/noFilter.png"
+import photo from "./img/noFilter.png";
 
 padlock();
 
@@ -13,8 +13,8 @@ function padlock() {
 
   const p = document.createElement("p");
   p.textContent = "Откроешь меня?";
-  p.classList.add("para")
-  card.appendChild(p)
+  p.classList.add("para");
+  card.appendChild(p);
   card.appendChild(lockingPart);
   card.appendChild(lock);
   card.classList.add("card");
@@ -79,33 +79,51 @@ function checkPassword() {
 
 const img = document.createElement("img");
 img.src = photo;
+img.alt = "";
 img.classList.add("present");
 document.body.appendChild(img);
 
 const heartContainer = document.querySelector("#heartContainer");
 document.body.appendChild(heartContainer);
 
-
 function showLove() {
   const imgLocation = img.getBoundingClientRect();
   const imgTop = imgLocation.top;
   const imgLeft = imgLocation.left;
+  const words = [];
+  const count = 120;
+  for (let i = 0; i < count; i++) {
+    const heart = document.createElement("span");
+    heart.classList.add("love");
+    heart.textContent = "Люблю тебя";
+    heartContainer.appendChild(heart);
 
-for (let i = 0; i < 150; i++){
-  const heart = document.createElement("span");
-  heart.classList.add("love");
-  heart.textContent = "Люблю тебя";
-  heartContainer.appendChild(heart);
+    words.push(heart);
 
-  const t = (i / 150) * 2 * Math.PI;
-  const x = 16 * Math.sin(t) ** 3;
-  const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-  heart.style.top = `calc(${imgTop}px + ${-y * 10}px)`;
-  heart.style.left = `calc(${imgLeft}px + ${x * 10}px)`;
- }
+  }
+  function placeWord(word, t) {
+    const x = 16 * Math.sin(t) ** 3;
+    const y =
+      13 * Math.cos(t) -
+      5 * Math.cos(2 * t) -
+      2 * Math.cos(3 * t) -
+      Math.cos(4 * t);
+    word.style.top = `calc(${imgTop}px + ${-y * 10}px)`;
+    word.style.left = `calc(${imgLeft}px + ${x * 10}px)`;
+
+    word.style.transform = `translate(-50%, -50%) rotate(30deg)`;
+  }
+  words.forEach((word, i) => {
+    const t = (i / count) * 2 * Math.PI;
+    placeWord(word, t);
+  })
 }
 
-img.addEventListener("click", () => {
-  showLove();
-  img.src = undefined;
-}, { once: true });
+img.addEventListener(
+  "click",
+  () => {
+    showLove();
+    img.style.visibility = "hidden";
+  },
+  { once: true },
+);

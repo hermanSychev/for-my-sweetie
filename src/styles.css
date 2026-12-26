@@ -73,7 +73,7 @@ body {
 .numWheel {
     font-family: "IBM Plex Mono", monospace;
 }
-
+/* сделай шрифт */
 .present {
     max-width: 220px;
     grid-column: 5;
@@ -81,7 +81,7 @@ body {
     animation: shake 0.4s infinite;
 }
 
-.heartContainer {
+#heartContainer {
     position: fixed;
     inset: 0;
     pointer-events: none;
@@ -90,6 +90,10 @@ body {
 .love {
     position: absolute;
     color: white;
+    transform-origin: center;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    transform: rotate(-30deg);
 }
 
 @keyframes shake {
