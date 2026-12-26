@@ -88,18 +88,17 @@ document.body.appendChild(heartContainer);
 
 function showLove() {
   const imgLocation = img.getBoundingClientRect();
-  const imgTop = imgLocation.top;
-  const imgLeft = imgLocation.left;
+  const imgTop = imgLocation.top + imgLocation.height / 2;
+  const imgLeft = imgLocation.left + imgLocation.width / 2;
   const words = [];
-  const count = 120;
+  const count = 45;
   for (let i = 0; i < count; i++) {
     const heart = document.createElement("span");
     heart.classList.add("love");
-    heart.textContent = "Люблю тебя";
+    heart.textContent = "Люблю Тебя";
     heartContainer.appendChild(heart);
 
     words.push(heart);
-
   }
   function placeWord(word, t) {
     const x = 16 * Math.sin(t) ** 3;
@@ -113,10 +112,16 @@ function showLove() {
 
     word.style.transform = `translate(-50%, -50%) rotate(30deg)`;
   }
-  words.forEach((word, i) => {
-    const t = (i / count) * 2 * Math.PI;
-    placeWord(word, t);
-  })
+  let offset = 0;
+  function animate() {
+    offset += 0.003;
+    words.forEach((word, i) => {
+      const t = (i / count) * 2 * Math.PI + offset;
+      placeWord(word, t);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
 }
 
 img.addEventListener(

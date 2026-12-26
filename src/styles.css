@@ -76,9 +76,10 @@ body {
 /* сделай шрифт */
 .present {
     max-width: 220px;
-    grid-column: 5;
+    grid-column: 4 / 6;
     grid-row: 2;
     animation: shake 0.4s infinite;
+    justify-self: center
 }
 
 #heartContainer {
@@ -89,11 +90,13 @@ body {
 
 .love {
     position: absolute;
-    color: white;
+    color: var(--cardBG);
     transform-origin: center;
     white-space: nowrap;
-    font-size: 0.8rem;
+    font-size: 1.4rem;
     transform: rotate(-30deg);
+    text-shadow: 0 0 10px #ffffff6d;
+    font-family: "roboto";
 }
 
 @keyframes shake {
