@@ -25,9 +25,13 @@ module.exports = {
         use: ['style-loader', 'css-loader'],
       },
       {
-           test: /\.png$/i,
-           type: 'asset/resource',
-         },
+        test: /\.png$/i,
+        type: 'asset/resource',
+      },
+      {
+        test: /\.ttf$/i,
+        type: 'asset/resource',
+      },
     ],
   },
   plugins: [

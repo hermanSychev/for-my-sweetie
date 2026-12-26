@@ -1,8 +1,15 @@
 :root {
     --border: #dda256;
     --cardBG: #f3e6d5;
-    --textColor: #d45060;
+    --textColor: #9b2335;
     --mainBg: #800020;
+}
+
+@font-face {
+    font-family: "myfont";
+    src: url("./font/myfont.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
 }
 
 body {
@@ -29,6 +36,40 @@ body {
     border: 5px solid var(--border);
     grid-column: 3;
     grid-row: 2;
+    transition: all 0.6s ease;
+    justify-content: center;
+}
+
+.Bigcard {
+    padding: 12px;
+    text-wrap: wrap;
+    white-space: pre-wrap;
+}
+
+.Bigcard p {
+    font-family: "MyFont";
+}
+
+.yinyang {
+    width: 220px;
+    height: 140px;
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    transform-origin: 140px 80px;
+    animation: spin 4s linear infinite;
+}
+
+.myPart {
+    max-height: 140px;
+    grid-area: 1 / 1;
+    transform: translateX(97px);
+}
+
+.herPart {
+    max-height: 135px;
+    grid-area: 1 / 2;
+    transform: rotate(-40deg);
 }
 
 .para {
@@ -73,13 +114,12 @@ body {
 .numWheel {
     font-family: "IBM Plex Mono", monospace;
 }
-/* сделай шрифт */
 .present {
     max-width: 220px;
     grid-column: 4 / 6;
     grid-row: 2;
     animation: shake 0.4s infinite;
-    justify-self: center
+    justify-self: center;
 }
 
 #heartContainer {
@@ -97,6 +137,86 @@ body {
     transform: rotate(-30deg);
     text-shadow: 0 0 10px #ffffff6d;
     font-family: "roboto";
+}
+
+.gone {
+    transform: translate(-210px, 100px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wait {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+.light {
+    position: absolute;
+    max-width: 180px;
+    transform: rotate(-35deg);
+    top: 0%;
+    right: 32%;
+}
+
+.frog {
+    position: absolute;
+    top: 0%;
+    left: 32%;
+    max-width: 160px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-family: "roboto";
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+input {
+    background-color: var(--cardBG);
+    border: 1px solid var(--textColor);
+    border-radius: 5px;
+    color: var(--textColor);
+}
+
+input:focus {
+    outline: none;
+}
+
+button {
+    width: 150px;
+    align-self: center;
+    background-color: var(--border);
+    border-radius: 3px;
+    border: 1px solid var(--mainBg);
+}
+
+button:hover {
+    background-color: #ffc36b;
+}
+
+.raspb {
+    position: absolute;
+    max-width: 250px;
+    transform: rotate(-90deg);
+    right: 0;
+    bottom: -100px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 @keyframes shake {
