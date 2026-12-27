@@ -5,6 +5,7 @@ import mine from "./img/Dom.png";
 import bic from "./img/bic.png";
 import frog from "./img/frog.png";
 import raspberryJack from "./img/raspberry.png";
+import headphones from "./img/airpods.png";
 
 const myPend = document.createElement("img");
 myPend.src = mine;
@@ -32,11 +33,13 @@ const yingAndYang = document.createElement("div");
 yingAndYang.classList.add("yinyang");
 yingAndYang.append(myPend, herPend);
 
-document.body.appendChild(maxJackBerry);
-document.body.appendChild(whiteFrog);
-document.body.appendChild(light);
-document.body.appendChild(yingAndYang);
+const pods = document.createElement("img");
+pods.src = headphones;
+pods.classList.add("pods");
 
+document.body.appendChild(pods);
+document.body.appendChild(maxJackBerry);
+document.body.appendChild(yingAndYang);
 
 function padlock() {
   const lock = document.createElement("div");
@@ -126,8 +129,15 @@ function showLove() {
   const imgLocation = img.getBoundingClientRect();
   const imgTop = imgLocation.top + imgLocation.height / 2;
   const imgLeft = imgLocation.left + imgLocation.width / 2;
+  const room = window.innerWidth - imgLeft - 90;
   const words = [];
   const count = 45;
+  const size = Math.min(
+    10,
+    room / 16,
+    (imgTop - 30) / 12,
+    (window.innerHeight - imgTop - 30) / 17,
+  );
   for (let i = 0; i < count; i++) {
     const heart = document.createElement("span");
     heart.classList.add("love");
@@ -143,8 +153,8 @@ function showLove() {
       5 * Math.cos(2 * t) -
       2 * Math.cos(3 * t) -
       Math.cos(4 * t);
-    word.style.top = `calc(${imgTop}px + ${-y * 10}px)`;
-    word.style.left = `calc(${imgLeft}px + ${x * 10}px)`;
+    word.style.top = `calc(${imgTop}px + ${-y * size}px)`;
+    word.style.left = `calc(${imgLeft}px + ${x * size}px)`;
 
     word.style.transform = `translate(-50%, -50%) rotate(30deg)`;
   }
@@ -177,7 +187,7 @@ function CutiestCardEver() {
   document.body.appendChild(card);
   const p = document.createElement("p");
   p.textContent = `
-    За эти девять месяцев ты меня изменила в лучшую сторону. Если честно, я бы никогда не поверил что могу любить кого-то, так сильно как люблю тебя. Уже больше чем пол года вместо всякого негатива, на уме только ты. Такой кайф на самом деле пол дня ожидать твое "Доброе утро".
+    За эти девять месяцев ты меня изменила в лучшую сторону. Если честно, я бы никогда не поверил что могу любить кого-то, так сильно как люблю тебя. Уже больше чем полгода вместо всякого негатива, на уме только ты. Такой кайф на самом деле полдня ожидать твое "Доброе утро".
 
         Я так тебя сильно люблю,что мне просто не хватит памяти на ноуте выписать все в текстовом формате, и в принципе, такое сложно словами передать.
 
@@ -195,7 +205,7 @@ function CutiestCardEver() {
   });
 
   card.style.width = "535px";
-  card.style.height = "500px";
+  card.style.height = "80vh";
   return card;
 }
 
@@ -206,35 +216,49 @@ function lastCard() {
   card.classList.add("card");
   card.classList.add("firstCard");
   document.body.appendChild(card);
-
+  card.appendChild(whiteFrog);
+  card.appendChild(light);
   const form = document.createElement("form");
   const btn = document.createElement("button");
   btn.type = "submit";
   btn.textContent = " след. страница";
   const label = document.createElement("label");
   label.htmlFor = "text";
-  label.textContent = "ты знаешь что сюда написать)";
+  label.textContent = "ты знаешь что сюд6 написать)";
   const input = document.createElement("input");
   input.type = "text";
   input.id = "text";
   const pa = document.createElement("p");
-
+  const para = document.createElement("p");
+  para.textContent = `синхрофазатрон`;
+  para.style.color = "#fcebd4";
   form.append(label, input, pa, btn);
-  card.appendChild(form);
+  card.append(form, para);
 
-  const correctAnswer = ["девять месяцев", "пол года", "мы", "любовь", "муж", "жена", "любимый", "любимая", "полгода", "муж и жена", "я тебя люблю"];
+  const correctAnswer = [
+    "чоуыцфъёнёшцфу"
+  ];
+
+  const youGotItWrongAgain = [
+    "Ну Аминочка...",
+    "сложно да?",
+    "арюююю",
+    "две минуты на загадку потратил",
+    "люблю тебя"
+  ]
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+
+    const getRandomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
     const userAnswer = input.value.trim().toLowerCase();
 
     if (correctAnswer.includes(userAnswer)) {
       card.classList.add("gone");
       CutiestCard.classList.remove("wait");
-      light.style.visibility = "hidden";
     } else {
-      pa.textContent = "Ну Аминочка...";
+      pa.textContent = getRandomItem(youGotItWrongAgain);
     }
   });
 }

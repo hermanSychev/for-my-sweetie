@@ -22,7 +22,7 @@ body {
     color: var(--textColor);
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: repeat(5, 1fr);
+    grid-template-rows: repeat(3, 1fr);
 }
 
 .card {
@@ -35,7 +35,7 @@ body {
     border-radius: 10px;
     border: 5px solid var(--border);
     grid-column: 3;
-    grid-row: 2;
+    grid-row: 1 / 4;
     transition: all 0.6s ease;
     justify-content: center;
 }
@@ -44,6 +44,9 @@ body {
     padding: 12px;
     text-wrap: wrap;
     white-space: pre-wrap;
+    overflow-y: auto;
+    justify-content: flex-start;
+    box-sizing: border-box
 }
 
 .Bigcard p {
@@ -155,15 +158,21 @@ body {
     position: absolute;
     max-width: 180px;
     transform: rotate(-35deg);
-    top: 0%;
-    right: 32%;
+    bottom: 80px;
+    right: -20%;
 }
 
 .frog {
     position: absolute;
-    top: 0%;
-    left: 32%;
+    top: -11%;
+    left: -7%;
     max-width: 160px;
+}
+
+.pods{
+    max-width: 50px;
+    grid-column: 2;
+    grid-row: 3;
 }
 
 form {
@@ -203,11 +212,10 @@ button:hover {
 }
 
 .raspb {
-    position: absolute;
     max-width: 250px;
     transform: rotate(-90deg);
-    right: 0;
-    bottom: -100px;
+    grid-column: 5;
+    grid-row: 3;
 }
 
 @keyframes spin {
@@ -235,4 +243,9 @@ button:hover {
     100% {
         transform: rotate(0deg);
     }
+}
+
+.firstCard{
+    position: relative;
+    align-self: center;
 }

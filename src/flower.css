@@ -17,7 +17,7 @@ body {
 
 .part pre {
   margin: 0;
-  font: 10px/1.2 'JetBrains Mono', Consolas, monospace;
+  font: min(10px, 1.1vh)/1.2 'JetBrains Mono', Consolas, monospace;
 }
 
 .c0 { color: #131313; }
@@ -3227,10 +3227,6 @@ body {
   from { opacity: 0; transform: rotate(var(--closed, 0deg)) scale(0.15); }
   20%  { opacity: 1; }
   to   { opacity: 1; transform: rotate(0deg) scale(1); }
-}
-
-.part {
-  animation: none !important;
 }
 
 .char {
