@@ -12,6 +12,11 @@
     font-style: normal;
 }
 
+html{
+    scrollbar-width: none;
+
+}
+
 body {
     justify-content: center;
     align-items: center;

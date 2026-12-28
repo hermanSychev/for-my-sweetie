@@ -57,12 +57,13 @@ export function lastCard(cutiestCard) {
   const pa = document.createElement("p");
   const para = document.createElement("p");
   para.textContent = `синхрофазатрон`;
-  para.style.color = "#fcebd4";
+  para.style.color = "#faddb7";
   form.append(label, input, pa, btn);
   card.append(form, para);
 
   const correctAnswer = [
-    "чоуыцфъёнёшцфу",
+    "лгзпкиоъвимкиз",
+    "чоуыцфъёнфшцфу",
     "мы",
     "муж и жена",
     "мояшкин",
@@ -75,7 +76,6 @@ export function lastCard(cutiestCard) {
     "я тебя люблю",
     "любимый",
     "любимая",
-    "a",
   ];
 
   const youGotItWrongAgain = [
@@ -94,7 +94,7 @@ export function lastCard(cutiestCard) {
 
     if (correctAnswer.includes(userAnswer)) {
       card.classList.add("gone");
-      cutiestCard.classList.remove("wait"); // ← uses param
+      cutiestCard.classList.remove("wait");
     } else {
       pa.textContent = getRandomItem(youGotItWrongAgain);
     }
