@@ -1,7 +1,7 @@
 import { whiteFrog, light } from "./decorations.js";
 
 export function CutiestCardEver(lockCard) {
-  // ← param added
+
   const card = document.createElement("div");
   card.classList.add("card");
   card.classList.add("Bigcard");
@@ -15,7 +15,9 @@ export function CutiestCardEver(lockCard) {
 
         Я восхищаюсь тобой: твоя доброта и открытость - это что-то неописуемое. Меня поражает твоя любовь ко мне, учитывая то, сколько лет я вел себя как тварь последняя.
 
+        В Апреле этого года, я думал, мне не нужны не то что отношения, даже отношения,к тому же я был уверен, что никогда не найду того человека который меня будет любить. Я бы никогда не подумал что ты меня будешь любить так сильно...
 
+        Реально на бумаге слова передать сложно, вот бы мы уже встретились, и я тебя хорошо расцелую
 
         В новом году ты сдашь все экзамены и добьешься своей цели!
     `;
@@ -27,7 +29,7 @@ export function CutiestCardEver(lockCard) {
   card.appendChild(p1);
   card.addEventListener("click", () => {
     card.classList.add("gone");
-    lockCard.classList.remove("wait"); // ← uses param
+    lockCard.classList.remove("wait");
   });
 
   card.style.width = "535px";
@@ -36,7 +38,7 @@ export function CutiestCardEver(lockCard) {
 }
 
 export function lastCard(cutiestCard) {
-  // ← param added
+
   const card = document.createElement("div");
   card.classList.add("card");
   card.classList.add("firstCard");
@@ -84,6 +86,10 @@ export function lastCard(cutiestCard) {
     "арюююю",
     "две минуты на загадку потратил",
     "люблю тебя",
+    "лошарик",
+    "лошпед",
+    "ахахахахахах",
+    "баляяяя",
   ];
 
   form.addEventListener("submit", function (event) {

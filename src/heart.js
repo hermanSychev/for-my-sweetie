@@ -25,7 +25,7 @@ function showLove() {
   for (let i = 0; i < count; i++) {
     const heart = document.createElement("span");
     heart.classList.add("love");
-    heart.textContent = "Я Люблю Тебя";
+    heart.textContent = "Люблю Тебя";
     heartContainer.appendChild(heart);
 
     words.push(heart);

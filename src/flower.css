@@ -3232,3 +3232,13 @@ body {
 .char {
   display: inline-block;
 }
+
+
+@keyframes fadeAway {
+    from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+}

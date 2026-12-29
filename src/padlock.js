@@ -10,7 +10,7 @@ export function padlock() {
    const card = document.createElement("div");
 
   const p = document.createElement("p");
-  p.textContent = "Откроешь меня?";
+  p.textContent ="58923";
   p.classList.add("para");
   card.appendChild(p);
   card.appendChild(lockingPart);
